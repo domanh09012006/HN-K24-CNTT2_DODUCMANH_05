@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Vehicle List</title>
+    </head>
+    <body>
+
+        <form method="get">
+            <input name="keyword" th:value="${keyword}" placeholder="Search..."/>
+            <button>Search</button>
+        </form>
+
+        <a href="/vehicles/create">Add</a>
+
+        <table border="1">
+            <tr>
+                <th>License Plate</th>
+                <th>Driver Name</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="v : ${vehicles.content}">
+                <td th:text="${v.licensePlate}"></td>
+                <td th:text="${v.driverName}"></td>
+
+                <td th:text="${v.category != null ? v.category.name : 'trống'}"></td>
+
+                <td>
+                    <a th:href="@{'/vehicles/edit/' + ${v.id}}">Edit</a>
+                    |
+                    <a th:href="@{'/vehicles/delete/' + ${v.id}}">Delete</a>
+                </td>
+            </tr>
+
+        </table>
+
+    </body>
+</html>

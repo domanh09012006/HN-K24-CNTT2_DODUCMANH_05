@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+    </head>
+    <body>
+        <form th:action="@{vehicles/save}" th:object="${vehicle}" method = "post" enctype = "multipart/form-data">
+            <input type="hidden" th:field="*{id}"/>
+            <input th:field="*{licensePlate}"/>
+            <input th:errors="*{licensePlate}" style = "color:red"/>
+            <input th:field="*{driverName}"/>
+            <input th:errors="*{driverName}" style = "color:red"/>
+            <input type = "date" th:field="*{joinDate}"/>
+            <select th:field="*{category}">
+                <option th:each="category : ${categories}"
+                th:value="${category.id}"
+                th:text="${category.name}">
+                </option>
+                </select>
+            <input type = "file" name = "file"/>
+            <button>Save</button>
+
+
+        </form>
+    </body>
+</html>
